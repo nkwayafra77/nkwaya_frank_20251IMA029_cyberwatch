@@ -119,3 +119,20 @@ The raw EuRepoC dataset (3,414 incidents, 85 columns) was analysed and normalise
 - Logical ERD (crow's foot): [docs/design/erd.png](docs/design/erd.png)
 - Data dictionary: [docs/design/data_dictionary.md](docs/design/data_dictionary.md)
 
+- ## Phase III – Database (PDB) Creation
+
+A pluggable database was created in Oracle 21c Enterprise Edition and configured for the CyberWatch project.
+
+| Item | Value |
+|---|---|
+| PDB name | i_20251ima029_frank_cyber_db |
+| Admin user | frank_admin (DBA role) |
+| Tablespaces | cyberwatch_data (100M, max 1G), cyberwatch_idx (50M, max 500M), cyberwatch_temp (50M, max 500M) |
+| Archive log mode | ARCHIVELOG (enabled on my own local installation only) |
+| EM Express | https://localhost:5529/em |
+
+- Scripts: [database/setup](database/setup)
+- Screenshots: [screenshots](screenshots)
+
+Note: EM Express shows "UNLIMITED" in its Max Size column because the 1G and 500M limits are set on each datafile, not on the tablespace. The query in `05_verify.sql` shows the real limits (1024, 500 and 500 MB).
+
