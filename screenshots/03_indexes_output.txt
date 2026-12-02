@@ -1,0 +1,235 @@
+
+EVIDENCE                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------                                                            
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-01 11:51:06                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+=== 1. Execution plan BEFORE the index on incident.start_date
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:14.91
+
+Explained.
+
+Elapsed: 00:00:01.25
+
+PLAN_TABLE_OUTPUT                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2168750792                                                                                                                                               
+                                                                                                                                                                          
+---------------------------------------------------                                                                                                                       
+| Id  | Operation         | Name     | Cost (%CPU)|                                                                                                                       
+---------------------------------------------------                                                                                                                       
+|   0 | SELECT STATEMENT  |          |   204   (0)|                                                                                                                       
+|   1 |  TABLE ACCESS FULL| INCIDENT |   204   (0)|                                                                                                                       
+---------------------------------------------------                                                                                                                       
+
+8 rows selected.
+
+Elapsed: 00:00:01.24
+=== 2. Create the indexes (one line of justification above each)
+
+Index created.
+
+Elapsed: 00:00:00.12
+
+Index created.
+
+Elapsed: 00:00:00.23
+
+Index created.
+
+Elapsed: 00:00:00.05
+
+Index created.
+
+Elapsed: 00:00:00.02
+
+Index created.
+
+Elapsed: 00:00:00.14
+
+Index created.
+
+Elapsed: 00:00:00.08
+
+Index created.
+
+Elapsed: 00:00:00.03
+
+Index created.
+
+Elapsed: 00:00:00.04
+
+Index created.
+
+Elapsed: 00:00:00.02
+
+Index created.
+
+Elapsed: 00:00:00.03
+
+Index created.
+
+Elapsed: 00:00:00.02
+
+Index created.
+
+Elapsed: 00:00:00.08
+
+Index created.
+
+Elapsed: 00:00:00.18
+
+Index created.
+
+Elapsed: 00:00:00.04
+
+Index created.
+
+Elapsed: 00:00:00.15
+
+Index created.
+
+Elapsed: 00:00:00.01
+
+Index created.
+
+Elapsed: 00:00:00.02
+
+Index created.
+
+Elapsed: 00:00:00.17
+=== 3. Execution plan AFTER the index on incident.start_date
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:06.55
+
+Explained.
+
+Elapsed: 00:00:00.00
+
+PLAN_TABLE_OUTPUT                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3684991272                                                                                                                                               
+                                                                                                                                                                          
+------------------------------------------------------------------------------------                                                                                      
+| Id  | Operation                           | Name                    | Cost (%CPU)|                                                                                      
+------------------------------------------------------------------------------------                                                                                      
+|   0 | SELECT STATEMENT                    |                         |    17   (0)|                                                                                      
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| INCIDENT                |    17   (0)|                                                                                      
+|   2 |   INDEX RANGE SCAN                  | IDX_INCIDENT_START_DATE |     2   (0)|                                                                                      
+------------------------------------------------------------------------------------                                                                                      
+
+9 rows selected.
+
+Elapsed: 00:00:00.06
+=== 4. All indexes and their tablespace
+
+INDEX_NAME                                         TABLE_NAME                 UNIQUENES TABLESPACE_NAME                                                                   
+-------------------------------------------------- -------------------------- --------- ------------------                                                                
+IDX_ATTRIBUTION_ATTRIBUTING_COUNTRY_ID             ATTRIBUTION                NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_ATTRIBUTION                                     ATTRIBUTION                UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_ATTRIBUTION_INCIDENT_ID                         ATTRIBUTION                UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_ATTRIBUTION_INITIATOR_COUNTRY_ID               ATTRIBUTION_INITIATOR      NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_ATTRIBUTION_INITIATOR_INITIATOR_CATEGORY_ID    ATTRIBUTION_INITIATOR      NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_ATTRIBUTION_INITIATOR_INITIATOR_ID             ATTRIBUTION_INITIATOR      NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_ATTRIBUTION_INITIATOR                           ATTRIBUTION_INITIATOR      UNIQUE    CYBERWATCH_IDX                                                                    
+PK_AUDIT_LOG                                       AUDIT_LOG                  UNIQUE    CYBERWATCH_IDX                                                                    
+PK_COUNTRY                                         COUNTRY                    UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_COUNTRY_COUNTRY_NAME                            COUNTRY                    UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_GOVERNMENT_RESPONSE_INCIDENT_ID                GOVERNMENT_RESPONSE        NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_GOVERNMENT_RESPONSE_RESPONDING_COUNTRY_ID      GOVERNMENT_RESPONSE        NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_GOVERNMENT_RESPONSE                             GOVERNMENT_RESPONSE        UNIQUE    CYBERWATCH_IDX                                                                    
+PK_IMPACT_LEVEL                                    IMPACT_LEVEL               UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_IMPACT_SCORE                          INCIDENT                   NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_START_DATE                            INCIDENT                   NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_STATUS_START_DATE                     INCIDENT                   NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_INCIDENT                                        INCIDENT                   UNIQUE    CYBERWATCH_IDX                                                                    
+SYS_IL0000075788C00003$$                           INCIDENT                   UNIQUE    CYBERWATCH_DATA                                                                   
+IDX_INCIDENT_ASSIGNMENT_ASSIGNED_BY                INCIDENT_ASSIGNMENT        NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_ASSIGNMENT_OFFICER_ID                 INCIDENT_ASSIGNMENT        NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_INCIDENT_ASSIGNMENT                             INCIDENT_ASSIGNMENT        UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_INCIDENT_ASSIGNMENT_INCIDENT_OFFICER_DATE       INCIDENT_ASSIGNMENT        UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_INCIDENT_TYPE_TYPE_ID                 INCIDENT_INCIDENT_TYPE     NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_INCIDENT_INCIDENT_TYPE                          INCIDENT_INCIDENT_TYPE     UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_MITRE_TECHNIQUE_ID                    INCIDENT_MITRE             NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_INCIDENT_MITRE                                  INCIDENT_MITRE             UNIQUE    CYBERWATCH_IDX                                                                    
+PK_INCIDENT_PRIORITY                               INCIDENT_PRIORITY          UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_RECEIVER_COUNTRY_ID                   INCIDENT_RECEIVER          NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_INCIDENT_RECEIVER_SECTOR_ID                    INCIDENT_RECEIVER          NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_INCIDENT_RECEIVER                               INCIDENT_RECEIVER          UNIQUE    CYBERWATCH_IDX                                                                    
+PK_INCIDENT_SOURCE                                 INCIDENT_SOURCE            UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_INCIDENT_SOURCE_INCIDENT_KIND_URL               INCIDENT_SOURCE            UNIQUE    CYBERWATCH_IDX                                                                    
+PK_INCIDENT_TYPE                                   INCIDENT_TYPE              UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_INCIDENT_TYPE_TYPE_NAME                         INCIDENT_TYPE              UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_INITIATOR_UPPER_NAME                           INITIATOR                  NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_INITIATOR                                       INITIATOR                  UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_INITIATOR_INITIATOR_NAME                        INITIATOR                  UNIQUE    CYBERWATCH_IDX                                                                    
+PK_INITIATOR_CATEGORY                              INITIATOR_CATEGORY         UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_INITIATOR_CATEGORY_CATEGORY_NAME                INITIATOR_CATEGORY         UNIQUE    CYBERWATCH_IDX                                                                    
+PK_MITRE_TECHNIQUE                                 MITRE_TECHNIQUE            UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_MITRE_TECHNIQUE_NAME_TACTIC                     MITRE_TECHNIQUE            UNIQUE    CYBERWATCH_IDX                                                                    
+IDX_RESPONSE_LOG_INCIDENT_ID                       RESPONSE_LOG               NONUNIQUE CYBERWATCH_IDX                                                                    
+IDX_RESPONSE_LOG_OFFICER_ID                        RESPONSE_LOG               NONUNIQUE CYBERWATCH_IDX                                                                    
+PK_RESPONSE_LOG                                    RESPONSE_LOG               UNIQUE    CYBERWATCH_IDX                                                                    
+PK_RESPONSE_OFFICER                                RESPONSE_OFFICER           UNIQUE    CYBERWATCH_IDX                                                                    
+PK_SECTOR                                          SECTOR                     UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_SECTOR_CATEGORY_SUBCATEGORY                     SECTOR                     UNIQUE    CYBERWATCH_IDX                                                                    
+PK_SECTOR_CATEGORY                                 SECTOR_CATEGORY            UNIQUE    CYBERWATCH_IDX                                                                    
+UQ_SECTOR_CATEGORY_CATEGORY_NAME                   SECTOR_CATEGORY            UNIQUE    CYBERWATCH_IDX                                                                    
+SYS_IL0000075846C00003$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+SYS_IL0000075846C00010$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+SYS_IL0000075846C00011$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+SYS_IL0000075846C00013$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+SYS_IL0000075846C00014$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+SYS_IL0000075846C00015$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+SYS_IL0000075846C00083$$                           STG_EUREPOC                UNIQUE    CYBERWATCH_DATA                                                                   
+
+57 rows selected.
+
+Elapsed: 00:00:00.46
+=== 5. Proof: every foreign key column has an index that starts with it
+
+TABLE_NAME                 COLUMN_NAME                FK_INDE                                                                                                             
+-------------------------- -------------------------- -------                                                                                                             
+ATTRIBUTION                ATTRIBUTING_COUNTRY_ID     indexed                                                                                                             
+ATTRIBUTION                INCIDENT_ID                indexed                                                                                                             
+ATTRIBUTION_INITIATOR      ATTRIBUTION_ID             indexed                                                                                                             
+ATTRIBUTION_INITIATOR      COUNTRY_ID                 indexed                                                                                                             
+ATTRIBUTION_INITIATOR      INITIATOR_CATEGORY_ID      indexed                                                                                                             
+ATTRIBUTION_INITIATOR      INITIATOR_ID               indexed                                                                                                             
+GOVERNMENT_RESPONSE        INCIDENT_ID                indexed                                                                                                             
+GOVERNMENT_RESPONSE        RESPONDING_COUNTRY_ID      indexed                                                                                                             
+INCIDENT                   IMPACT_SCORE               indexed                                                                                                             
+INCIDENT_ASSIGNMENT        ASSIGNED_BY                indexed                                                                                                             
+INCIDENT_ASSIGNMENT        INCIDENT_ID                indexed                                                                                                             
+INCIDENT_ASSIGNMENT        OFFICER_ID                 indexed                                                                                                             
+INCIDENT_INCIDENT_TYPE     INCIDENT_ID                indexed                                                                                                             
+INCIDENT_INCIDENT_TYPE     TYPE_ID                    indexed                                                                                                             
+INCIDENT_MITRE             INCIDENT_ID                indexed                                                                                                             
+INCIDENT_MITRE             TECHNIQUE_ID               indexed                                                                                                             
+INCIDENT_PRIORITY          INCIDENT_ID                indexed                                                                                                             
+INCIDENT_RECEIVER          COUNTRY_ID                 indexed                                                                                                             
+INCIDENT_RECEIVER          INCIDENT_ID                indexed                                                                                                             
+INCIDENT_RECEIVER          SECTOR_ID                  indexed                                                                                                             
+INCIDENT_SOURCE            INCIDENT_ID                indexed                                                                                                             
+RESPONSE_LOG               INCIDENT_ID                indexed                                                                                                             
+RESPONSE_LOG               OFFICER_ID                 indexed                                                                                                             
+SECTOR                     CATEGORY_ID                indexed                                                                                                             
+
+24 rows selected.
+
+Elapsed: 00:00:03.23
+
+FOREIGN_KEYS_WITHOUT_INDEX                                                                                                                                                
+--------------------------                                                                                                                                                
+                         0                                                                                                                                                
+
+1 row selected.
+
+Elapsed: 00:00:00.42

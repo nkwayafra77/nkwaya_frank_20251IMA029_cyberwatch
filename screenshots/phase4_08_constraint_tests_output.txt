@@ -1,0 +1,124 @@
+
+EVIDENCE                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------                                                            
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 10:29:29                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+=== Test 1 PRIMARY KEY: a second incident with an existing id (expected ORA-00001, PK_INCIDENT)
+INSERT INTO incident (incident_id, incident_name) VALUES (4025, 'Duplicate id test')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (FRANK_ADMIN.PK_INCIDENT) violated 
+
+
+Elapsed: 00:00:00.01
+=== Test 2 FOREIGN KEY: a victim whose incident does not exist (expected ORA-02291, FK_INCIDENT_RECEIVER_INCIDENT)
+INSERT INTO incident_receiver (incident_id, receiver_seq, receiver_name) VALUES (99999, 1, 'Orphan victim')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (FRANK_ADMIN.FK_INCIDENT_RECEIVER_INCIDENT) violated - parent key not found 
+
+
+Elapsed: 00:00:00.00
+=== Test 3 NOT NULL: a country without a name (expected ORA-01400, COUNTRY_NAME)
+INSERT INTO country (country_name) VALUES (NULL)
+                                           *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("FRANK_ADMIN"."COUNTRY"."COUNTRY_NAME") 
+
+
+Elapsed: 00:00:00.02
+=== Test 4 UNIQUE: an attack type that already exists (expected ORA-00001, UQ_INCIDENT_TYPE_TYPE_NAME)
+INSERT INTO incident_type (type_name) VALUES ('Ransomware')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (FRANK_ADMIN.UQ_INCIDENT_TYPE_TYPE_NAME) violated 
+
+
+Elapsed: 00:00:00.04
+=== Test 5 UNIQUE on a combination: the same subcategory twice in one category (expected ORA-00001, UQ_SECTOR_CATEGORY_SUBCATEGORY)
+INSERT INTO sector (category_id, subcategory_name) SELECT category_id, subcategory_name FROM sector WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-00001: unique constraint (FRANK_ADMIN.UQ_SECTOR_CATEGORY_SUBCATEGORY) violated 
+
+
+Elapsed: 00:00:00.02
+=== Test 6 CHECK on a list of values: an invalid status (expected ORA-02290, CK_INCIDENT_STATUS)
+INSERT INTO incident (incident_id, incident_name, status) VALUES (99999, 'Status test', 'DELETED')
+*
+ERROR at line 1:
+ORA-02290: check constraint (FRANK_ADMIN.CK_INCIDENT_STATUS) violated 
+
+
+Elapsed: 00:00:00.02
+=== Test 7 CHECK across two columns: an incident that ends before it starts (expected ORA-02290, CK_INCIDENT_END_DATE)
+UPDATE incident SET start_date = DATE '2024-05-01', end_date = DATE '2024-04-01' WHERE incident_id = 4025
+*
+ERROR at line 1:
+ORA-02290: check constraint (FRANK_ADMIN.CK_INCIDENT_END_DATE) violated 
+
+
+Elapsed: 00:00:00.01
+=== Test 8 CHECK on a range: a risk score above 100 (expected ORA-02290, CK_INCIDENT_PRIORITY_RISK_SCORE)
+INSERT INTO incident_priority (incident_id, risk_score, priority_level) VALUES (4025, 150, 'High')
+*
+ERROR at line 1:
+ORA-02290: check constraint (FRANK_ADMIN.CK_INCIDENT_PRIORITY_RISK_SCORE) violated 
+
+
+Elapsed: 00:00:00.01
+=== Test 9 DEFAULT: columns left out get their default values (this one SUCCEEDS, then is rolled back)
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+INCIDENT_ID STATUS               H IMPACT_SCORE                                                                                                                           
+----------- -------------------- - ------------                                                                                                                           
+      99999 OPEN                 N            0                                                                                                                           
+
+1 row selected.
+
+Elapsed: 00:00:00.01
+
+1 row created.
+
+Elapsed: 00:00:00.01
+
+OFFICER_ID OFFICER_NAME                                                                                         I                                                         
+---------- ---------------------------------------------------------------------------------------------------- -                                                         
+        20 Test Officer                                                                                         Y                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+
+Rollback complete.
+
+Elapsed: 00:00:00.00
+=== Nothing was changed: these counts must be 0
+
+TEST_INCIDENTS TEST_OFFICERS REJECTED_ROWS                                                                                                                                
+-------------- ------------- -------------                                                                                                                                
+             0             0             0                                                                                                                                
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+=== Constraint status (all must still be ENABLED and VALIDATED)
+
+C STATUS   VALIDATED       HOW_MANY                                                                                                                                       
+- -------- ------------- ----------                                                                                                                                       
+C ENABLED  VALIDATED             60                                                                                                                                       
+O ENABLED  NOT VALIDATED          1                                                                                                                                       
+P ENABLED  VALIDATED             21                                                                                                                                       
+R ENABLED  VALIDATED             24                                                                                                                                       
+U ENABLED  VALIDATED             10                                                                                                                                       
+V ENABLED  NOT VALIDATED          1                                                                                                                                       
+
+6 rows selected.
+
+Elapsed: 00:00:00.07

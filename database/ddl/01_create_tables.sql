@@ -11,7 +11,7 @@
 -- Note    : primary keys, unique, check and foreign keys are added in 02_constraints.sql.
 --           NOT NULL constraints are named here (nn_<table>_<column>) so no SYS_C names appear.
 
-CONNECT frank_admin/frank@localhost:1521/i_20251ima029_frank_cyber_db
+CONNECT frank_admin/<your_password>@localhost:1521/i_20251ima029_frank_cyber_db
 SET ECHO ON
 SET SERVEROUTPUT ON
 

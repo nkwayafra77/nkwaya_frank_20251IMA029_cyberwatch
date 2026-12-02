@@ -1,0 +1,152 @@
+
+EVIDENCE                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------                                                            
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-01 12:14:20                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+
+View created.
+
+Elapsed: 00:00:00.30
+
+View created.
+
+Elapsed: 00:00:00.01
+
+View created.
+
+Elapsed: 00:00:00.12
+
+View created.
+
+Elapsed: 00:00:00.01
+=== View 1: vw_incident_report (reporting, joins three tables)
+
+ROWS_IN_VIEW                                                                                                                                                              
+------------                                                                                                                                                              
+        3414                                                                                                                                                              
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+
+INCIDENT_ID INCIDENT_NAME                            START_DAT STATUS               IMPACT_LABEL VICTIM_COUNT                                                             
+----------- ---------------------------------------- --------- -------------------- ------------ ------------                                                             
+       2353 Suspected Chinese threat actor UNC4841   10-OCT-22 OPEN                 Low                  1089                                                             
+       3276 Chinese APT Earth Krahang breached 70    01-JAN-22 OPEN                 Low                   200                                                             
+       3375 The TA558 cybercrime group stole data    15-JUN-23 OPEN                 Low                   186                                                             
+       2484 Chinese state-sponsored hacking group    01-JAN-21 OPEN                 Low                   119                                                             
+       2787 Unknown actors spread XorDDoS Trojan t   01-DEC-22 OPEN                 Minor                  95                                                             
+
+5 rows selected.
+
+Elapsed: 00:00:00.14
+=== View 2: vw_incidents_by_country_year (summary with GROUP BY)
+
+ROWS_IN_VIEW                                                                                                                                                              
+------------                                                                                                                                                              
+        1374                                                                                                                                                              
+
+1 row selected.
+
+Elapsed: 00:00:00.19
+
+COUNTRY_NAME                 STAR  INCIDENTS    VICTIMS                                                                                                                   
+---------------------------- ---- ---------- ----------                                                                                                                   
+United States                2023        236        473                                                                                                                   
+United States                2024        177        248                                                                                                                   
+Russia                       2022         76        134                                                                                                                   
+United States                2022         69        154                                                                                                                   
+France                       2024         52        114                                                                                                                   
+Germany                      2024         51        106                                                                                                                   
+Germany                      2023         49        110                                                                                                                   
+United States                2011         44         68                                                                                                                   
+
+8 rows selected.
+
+Elapsed: 00:00:00.07
+=== View 3: vw_incident_dashboard (WITH READ ONLY)
+
+ROWS_IN_VIEW                                                                                                                                                              
+------------                                                                                                                                                              
+        3414                                                                                                                                                              
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+
+INCIDENT_ID INCIDENT_NAME                            START_DAT STATUS               IMPACT_LABEL                                                                          
+----------- ---------------------------------------- --------- -------------------- ------------                                                                          
+       3235 American Express Card Member data expo             OPEN                 Low                                                                                   
+       4041 Unknown threat actors breached and exf             OPEN                 Low                                                                                   
+       4051 Unknown threat actors breached French              OPEN                 Low                                                                                   
+       4122 Unknown Threat Actors gained access to             OPEN                 Low                                                                                   
+       3345 Threat Actors IntelBroker and Sanggier             OPEN                 Low                                                                                   
+
+5 rows selected.
+
+Elapsed: 00:00:00.15
+=== View 4: vw_open_incidents (WITH CHECK OPTION)
+
+STATUS                INCIDENTS                                                                                                                                           
+-------------------- ----------                                                                                                                                           
+OPEN                       3414                                                                                                                                           
+
+1 row selected.
+
+Elapsed: 00:00:00.03
+=== Test A (expected error): change data through the READ ONLY view
+UPDATE vw_incident_dashboard SET status = 'CLOSED' WHERE incident_id = 4025
+                                 *
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view 
+
+
+Elapsed: 00:00:00.05
+=== Test B (expected error): move a row out of the queue through the CHECK OPTION view
+UPDATE vw_open_incidents SET status = 'CLOSED' WHERE incident_id = 4025
+       *
+ERROR at line 1:
+ORA-01402: view WITH CHECK OPTION where-clause violation 
+
+
+Elapsed: 00:00:00.14
+=== Test C (allowed): a change that keeps the row inside the queue, then undone
+
+1 row updated.
+
+Elapsed: 00:00:00.02
+
+INCIDENT_ID STATUS                                                                                                                                                        
+----------- --------------------                                                                                                                                          
+       4025 ASSIGNED                                                                                                                                                      
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+
+Rollback complete.
+
+Elapsed: 00:00:00.01
+
+INCIDENT_ID STATUS                                                                                                                                                        
+----------- --------------------                                                                                                                                          
+       4025 OPEN                                                                                                                                                          
+
+1 row selected.
+
+Elapsed: 00:00:00.01
+=== The four views are valid
+
+OBJECT_NAME                                                                                                                      STATUS                                   
+-------------------------------------------------------------------------------------------------------------------------------- -------                                  
+VW_INCIDENTS_BY_COUNTRY_YEAR                                                                                                     VALID                                    
+VW_INCIDENT_DASHBOARD                                                                                                            VALID                                    
+VW_INCIDENT_REPORT                                                                                                               VALID                                    
+VW_OPEN_INCIDENTS                                                                                                                VALID                                    
+
+4 rows selected.
+
+Elapsed: 00:00:00.16

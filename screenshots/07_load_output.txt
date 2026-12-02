@@ -1,0 +1,228 @@
+
+Function created.
+
+Elapsed: 00:00:00.25
+=== 00. Re-run safety: empty the dataset tables (incident delete cascades to its child rows)
+
+3414 rows deleted.
+
+Elapsed: 00:00:02.48
+
+33 rows deleted.
+
+Elapsed: 00:00:00.00
+
+11 rows deleted.
+
+Elapsed: 00:00:00.00
+
+6 rows deleted.
+
+Elapsed: 00:00:00.00
+
+7 rows deleted.
+
+Elapsed: 00:00:00.00
+
+22 rows deleted.
+
+Elapsed: 00:00:00.00
+
+846 rows deleted.
+
+Elapsed: 00:00:00.08
+
+0 rows deleted.
+
+Elapsed: 00:00:00.00
+
+16 rows deleted.
+
+Elapsed: 00:00:00.02
+
+6 rows deleted.
+
+Elapsed: 00:00:00.00
+
+Commit complete.
+
+Elapsed: 00:00:00.00
+=== 0. Split the lists once into helper tables (staging helpers, not part of the 21-table ERD)
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.48
+
+Table created.
+
+Elapsed: 00:00:00.01
+
+Table created.
+
+Elapsed: 00:00:00.01
+
+Table created.
+
+Elapsed: 00:00:00.01
+
+Table created.
+
+Elapsed: 00:00:00.00
+
+Table created.
+
+Elapsed: 00:00:00.00
+
+Table created.
+
+Elapsed: 00:00:00.01
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:24.27
+
+   VICTIMS INITIATORS  TYPE_ROWS MITRE_ROWS SOURCE_ROWS  RESPONSES                                                                                              
+---------- ---------- ---------- ---------- ----------- ----------                                                                                              
+     12417       3693       5882       1957       23727        916                                                                                              
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+=== 1. IMPACT_LEVEL
+
+16 rows created.
+
+Elapsed: 00:00:00.01
+=== 2. INCIDENT_TYPE
+
+6 rows created.
+
+Elapsed: 00:00:00.00
+=== 3. SECTOR_CATEGORY
+
+11 rows created.
+
+Elapsed: 00:00:00.01
+=== 4. SECTOR
+
+33 rows created.
+
+Elapsed: 00:00:00.02
+=== 5. INITIATOR_CATEGORY
+
+7 rows created.
+
+Elapsed: 00:00:00.01
+=== 6. COUNTRY (victims first, then other countries that are not comma lists; Unknown and Not attributed are not countries)
+
+203 rows created.
+
+Elapsed: 00:00:00.25
+=== 7. MITRE_TECHNIQUE
+
+22 rows created.
+
+Elapsed: 00:00:00.00
+=== 8. INITIATOR (spelling variants merged: one row per name ignoring capital letters)
+
+846 rows created.
+
+Elapsed: 00:00:00.09
+=== 9. RESPONSE_OFFICER (anonymised sample staff, no real people)
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+1 row created.
+
+Elapsed: 00:00:00.00
+=== 10. INCIDENT
+
+3414 rows created.
+
+Elapsed: 00:00:00.33
+=== 11. INCIDENT_INCIDENT_TYPE
+
+5817 rows created.
+
+Elapsed: 00:00:00.04
+=== 12. INCIDENT_RECEIVER
+
+12417 rows created.
+
+Elapsed: 00:00:00.07
+=== 13. INCIDENT_SOURCE (repeated addresses loaded once)
+
+23333 rows created.
+
+Elapsed: 00:00:02.65
+=== 14. INCIDENT_MITRE
+
+1957 rows created.
+
+Elapsed: 00:00:00.02
+=== 15. ATTRIBUTION (one per incident; the repeated values in the lists are identical, so the first is used)
+
+3414 rows created.
+
+Elapsed: 00:00:00.79
+=== 16. ATTRIBUTION_INITIATOR
+
+3693 rows created.
+
+Elapsed: 00:00:00.05
+=== 17. GOVERNMENT_RESPONSE (political, then legal)
+
+916 rows created.
+
+Elapsed: 00:00:00.15
+
+Commit complete.
+
+Elapsed: 00:00:00.00
+=== Row count of every table
+
+TABLE_NAME                    ROW_COUNT                                                                                                                         
+---------------------------- ----------                                                                                                                         
+COUNTRY                             203                                                                                                                         
+SECTOR_CATEGORY                      11                                                                                                                         
+SECTOR                               33                                                                                                                         
+INCIDENT_TYPE                         6                                                                                                                         
+INITIATOR_CATEGORY                    7                                                                                                                         
+IMPACT_LEVEL                         16                                                                                                                         
+MITRE_TECHNIQUE                      22                                                                                                                         
+INITIATOR                           846                                                                                                                         
+RESPONSE_OFFICER                      6                                                                                                                         
+INCIDENT                           3414                                                                                                                         
+INCIDENT_INCIDENT_TYPE             5817                                                                                                                         
+INCIDENT_RECEIVER                 12417                                                                                                                         
+INCIDENT_SOURCE                   23333                                                                                                                         
+INCIDENT_MITRE                     1957                                                                                                                         
+ATTRIBUTION                        3414                                                                                                                         
+ATTRIBUTION_INITIATOR              3693                                                                                                                         
+GOVERNMENT_RESPONSE                 916                                                                                                                         
+INCIDENT_ASSIGNMENT                   0                                                                                                                         
+RESPONSE_LOG                          0                                                                                                                         
+INCIDENT_PRIORITY                     0                                                                                                                         
+AUDIT_LOG                             0                                                                                                                         
+
+21 rows selected.
+
+Elapsed: 00:00:00.05

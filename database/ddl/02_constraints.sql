@@ -11,7 +11,7 @@
 -- Note    : PK and UQ indexes are stored in the cyberwatch_idx tablespace.
 --           Oracle has no ON UPDATE CASCADE; NO ACTION is the default (no clause written).
 
-CONNECT frank_admin/frank@localhost:1521/i_20251ima029_frank_cyber_db
+CONNECT frank_admin/<your_password>@localhost:1521/i_20251ima029_frank_cyber_db
 SET ECHO ON
 SET SERVEROUTPUT ON
 

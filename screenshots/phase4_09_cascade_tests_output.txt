@@ -1,0 +1,195 @@
+
+EVIDENCE                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------                                                            
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 10:44:29                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+=== Setup: remove any leftover test data
+
+0 rows deleted.
+
+Elapsed: 00:00:00.04
+
+0 rows deleted.
+
+Elapsed: 00:00:00.00
+
+Commit complete.
+
+Elapsed: 00:00:00.00
+======================================================================
+=== 1. ON DELETE CASCADE (fk_incident_receiver_incident, fk_incident_source_incident, fk_attribution_incident, fk_attribution_initiator_attribution)
+======================================================================
+
+1 row created.
+
+Elapsed: 00:00:00.01
+
+1 row created.
+
+Elapsed: 00:00:00.00
+
+1 row created.
+
+Elapsed: 00:00:00.01
+
+1 row created.
+
+Elapsed: 00:00:00.22
+
+1 row created.
+
+Elapsed: 00:00:00.04
+
+1 row created.
+
+Elapsed: 00:00:00.06
+BEFORE the delete: the incident has child rows in four tables
+
+RECEIVERS    SOURCES ATTRIBUTIONS ATTR_INITIATORS                                                                                                                         
+--------- ---------- ------------ ---------------                                                                                                                         
+        2          1            1               1                                                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.03
+
+1 row deleted.
+
+Elapsed: 00:00:00.11
+AFTER deleting only the incident: every child row is gone too (all counts 0)
+
+RECEIVERS    SOURCES ATTRIBUTIONS ATTR_INITIATORS                                                                                                                         
+--------- ---------- ------------ ---------------                                                                                                                         
+        0          0            0               0                                                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.01
+======================================================================
+=== 2. ON DELETE SET NULL (fk_incident_receiver_sector)
+======================================================================
+
+1 row created.
+
+Elapsed: 00:00:00.03
+
+1 row created.
+
+Elapsed: 00:00:00.01
+
+1 row created.
+
+Elapsed: 00:00:00.04
+BEFORE: the victim points to the test sector (sector_id is not empty)
+
+INCIDENT_ID                                                                                                                                                               
+-----------                                                                                                                                                               
+RECEIVER_NAME                                                                                                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ SECTOR_ID                                                                                                                                                                
+----------                                                                                                                                                                
+      99992                                                                                                                                                               
+Test victim                                                                                                                                                               
+        69                                                                                                                                                                
+                                                                                                                                                                          
+
+1 row selected.
+
+Elapsed: 00:00:00.04
+
+1 row deleted.
+
+Elapsed: 00:00:00.03
+AFTER deleting the sector: the victim row still exists and its sector_id is now NULL
+
+INCIDENT_ID                                                                                                                                                               
+-----------                                                                                                                                                               
+RECEIVER_NAME                                                                                                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ SECTOR_ID                                                                                                                                                                
+----------                                                                                                                                                                
+      99992                                                                                                                                                               
+Test victim                                                                                                                                                               
+                                                                                                                                                                          
+                                                                                                                                                                          
+
+1 row selected.
+
+Elapsed: 00:00:00.04
+======================================================================
+=== 3. NO ACTION (fk_response_log_incident, fk_incident_receiver_country)
+======================================================================
+
+1 row created.
+
+Elapsed: 00:00:00.09
+
+1 row created.
+
+Elapsed: 00:00:00.13
+Delete an incident that has a response log (expected ORA-02292, FK_RESPONSE_LOG_INCIDENT)
+DELETE FROM incident WHERE incident_id = 99993
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (FRANK_ADMIN.FK_RESPONSE_LOG_INCIDENT) violated - child record found 
+
+
+Elapsed: 00:00:00.02
+The incident and its log are still there (1 and 1)
+
+INCIDENT_ROWS   LOG_ROWS                                                                                                                                                  
+------------- ----------                                                                                                                                                  
+            1          1                                                                                                                                                  
+
+1 row selected.
+
+Elapsed: 00:00:00.01
+Delete a country that victims point to (expected ORA-02292, FK_INCIDENT_RECEIVER_COUNTRY)
+DELETE FROM country WHERE country_id = (SELECT MIN(country_id) FROM incident_receiver)
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (FRANK_ADMIN.FK_INCIDENT_RECEIVER_COUNTRY) violated - child record found 
+
+
+Elapsed: 00:00:00.07
+======================================================================
+=== 4. No ON UPDATE CASCADE in Oracle: changing a parent key that has children is rejected (expected ORA-02292)
+======================================================================
+UPDATE country SET country_id = country_id + 100000 WHERE country_id = (SELECT MIN(country_id) FROM incident_receiver)
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (FRANK_ADMIN.FK_INCIDENT_RECEIVER_COUNTRY) violated - child record found 
+
+
+Elapsed: 00:00:00.03
+======================================================================
+=== Cleanup: remove all test data
+======================================================================
+
+1 row deleted.
+
+Elapsed: 00:00:00.01
+
+2 rows deleted.
+
+Elapsed: 00:00:00.01
+
+0 rows deleted.
+
+Elapsed: 00:00:00.00
+
+Commit complete.
+
+Elapsed: 00:00:00.00
+Test data left (all must be 0) and real data unchanged (3414 incidents, 12417 victims)
+
+TEST_INCIDENTS TEST_SECTORS RESPONSE_LOGS  INCIDENTS    VICTIMS                                                                                                           
+-------------- ------------ ------------- ---------- ----------                                                                                                           
+             0            0             0       3414      12417                                                                                                           
+
+1 row selected.
+
+Elapsed: 00:00:00.11

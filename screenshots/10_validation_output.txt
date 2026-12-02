@@ -1,0 +1,136 @@
+
+EVIDENCE                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------                                                            
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-11-30 10:44:22                                                                                         
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+=== A. Row counts: staging versus the real tables
+
+ITEM                             STAGING_ROWS LOADED_ROWS DIFFERENCE WHY_DIFFERENT                                                                                        
+-------------------------------- ------------ ----------- ---------- ----------------------------------------------------------------------                               
+Incidents                                3414        3414          0 Same: one row per incident                                                                           
+Victims                                 12417       12417          0 Same: one row per victim in each list                                                                
+Attributions                             3414        3414          0 Same: one attribution per incident                                                                   
+Initiators in attributions               3693        3693          0 Same: one row per initiator in each list                                                             
+Government responses                      916         916          0 Same: placeholder responses were skipped when splitting                                              
+Attack type links                        5878        5817         61 Repeated type inside one incident loaded once                                                        
+MITRE links                              1957        1957          0 Repeated technique inside one incident loaded once                                                   
+Web sources                             23727       23333        394 Repeated address inside one incident loaded once                                                     
+
+8 rows selected.
+
+Elapsed: 00:00:00.04
+=== B. Orphan check: every child row must have its parent (all results must be 0)
+
+CHECK_NAME                                                     BAD_ROWS                                                                                                   
+------------------------------------------------------------ ----------                                                                                                   
+victims without an incident                                           0                                                                                                   
+sources without an incident                                           0                                                                                                   
+attack type links without an incident                                 0                                                                                                   
+MITRE links without an incident                                       0                                                                                                   
+attributions without an incident                                      0                                                                                                   
+attribution initiators without an attribution                         0                                                                                                   
+responses without an incident                                         0                                                                                                   
+incidents without any victim                                          0                                                                                                   
+incidents without an attribution                                      0                                                                                                   
+
+9 rows selected.
+
+Elapsed: 00:00:00.02
+=== C. Information only: victims whose country or sector is unknown (NULL by design)
+
+VICTIMS_NO_COUNTRY VICTIMS_NO_SECTOR ATTRIBUTIONS_NO_COUNTRY                                                                                                              
+------------------ ----------------- -----------------------                                                                                                              
+               294              3858                    2527                                                                                                              
+
+1 row selected.
+
+Elapsed: 00:00:00.01
+=== D. Constraint status (all must be ENABLED and VALIDATED)
+
+C STATUS   VALIDATED       HOW_MANY                                                                                                                                       
+- -------- ------------- ----------                                                                                                                                       
+C ENABLED  VALIDATED             60                                                                                                                                       
+P ENABLED  VALIDATED             21                                                                                                                                       
+R ENABLED  VALIDATED             24                                                                                                                                       
+U ENABLED  VALIDATED             10                                                                                                                                       
+
+4 rows selected.
+
+Elapsed: 00:00:00.22
+
+NOT_ENABLED_OR_NOT_VALIDATED                                                                                                                                              
+----------------------------                                                                                                                                              
+                           0                                                                                                                                              
+
+1 row selected.
+
+Elapsed: 00:00:03.36
+=== E1. JOIN: the 10 countries with the most victims
+
+COUNTRY_NAME                        VICTIMS                                                                                                                               
+-------------------------------- ----------                                                                                                                               
+United States                          1651                                                                                                                               
+Russia                                  452                                                                                                                               
+Germany                                 401                                                                                                                               
+United Kingdom                          368                                                                                                                               
+Israel                                  349                                                                                                                               
+India                                   320                                                                                                                               
+Ukraine                                 305                                                                                                                               
+France                                  300                                                                                                                               
+Korea, Republic of                      262                                                                                                                               
+Turkey                                  252                                                                                                                               
+
+10 rows selected.
+
+Elapsed: 00:00:00.11
+=== E2. GROUP BY: incidents per attack type
+
+TYPE_NAME                       INCIDENTS                                                                                                                                 
+------------------------------ ----------                                                                                                                                 
+Hijacking with Misuse                1800                                                                                                                                 
+Disruption                           1475                                                                                                                                 
+Data theft                           1261                                                                                                                                 
+Ransomware                            502                                                                                                                                 
+Data theft & Doxing                   414                                                                                                                                 
+Hijacking without Misuse              365                                                                                                                                 
+
+6 rows selected.
+
+Elapsed: 00:00:00.02
+=== E3. GROUP BY: incidents per start year (last 8 years in the data)
+
+STAR  INCIDENTS                                                                                                                                                           
+---- ----------                                                                                                                                                           
+2024        700                                                                                                                                                           
+2023        723                                                                                                                                                           
+2022        354                                                                                                                                                           
+2021        160                                                                                                                                                           
+2020         71                                                                                                                                                           
+2019         91                                                                                                                                                           
+2018        120                                                                                                                                                           
+2017        135                                                                                                                                                           
+
+8 rows selected.
+
+Elapsed: 00:00:00.03
+=== E4. SUBQUERY: incidents with more victims than the average incident
+
+INCIDENT_ID INCIDENT_NAME                                 VICTIMS                                                                                                         
+----------- ------------------------------------------ ----------                                                                                                         
+       2353 Suspected Chinese threat actor UNC4841 e         1089                                                                                                         
+       3276 Chinese APT Earth Krahang breached 70 or          200                                                                                                         
+       3375 The TA558 cybercrime group stole data fr          186                                                                                                         
+       2484 Chinese state-sponsored hacking group 'R          119                                                                                                         
+       2787 Unknown actors spread XorDDoS Trojan to            95                                                                                                         
+       2318 Clop ransomware group exploited a zero-d           84                                                                                                         
+       1313 Phishing campaign against EMEA and APAC            80                                                                                                         
+        798 Tainted Leaks 2016                                 72                                                                                                         
+         25 Operation Shady RAT                                72                                                                                                         
+        620 Red October aka Inception Framework: Clo           70                                                                                                         
+
+10 rows selected.
+
+Elapsed: 00:00:00.03
