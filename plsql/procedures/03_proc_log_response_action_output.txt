@@ -1,0 +1,63 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 20:11:46                                                                     
+
+
+Procedure created.
+
+No errors.
+=== Tests (setup: Team Leader 15 assigns incident 4025 to officer 13 with proc_assign_incident)
+--- normal cases                                                                                                                                      
+T1 move to IN_PROGRESS -> OK, OUT status = IN_PROGRESS                                                                                                
+T2 keep status (NULL in) -> OK, OUT status = IN_PROGRESS                                                                                              
+--- invalid cases (nothing must be saved)                                                                                                             
+T3 jump to ARCHIVED -> ERROR ORA-20005: Status change not allowed: IN_PROGRESS to ARCHIVED | status variable is ARCHIVED                              
+T4 step back to OPEN -> ERROR ORA-20005: Status change not allowed: IN_PROGRESS to OPEN | status variable is OPEN                                     
+T5 status that does not exist -> ERROR ORA-20005: Status change not allowed: IN_PROGRESS to DELETED | status variable is DELETED                      
+T6 officer 16 is not assigned -> ERROR ORA-20011: Officer 16 is not assigned to incident 4025 | status variable is NULL                               
+T7 officer 14 is not active -> ERROR ORA-20003: Officer 14 is not active | status variable is NULL                                                    
+T8 incident does not exist -> ERROR ORA-20001: Incident not found: 99999 | status variable is NULL                                                    
+T9 officer does not exist -> ERROR ORA-20002: Officer not found: 99999 | status variable is NULL                                                      
+T10 NULL incident -> ERROR ORA-20007: Incident, officer and action text are all required | status variable is NULL                                    
+T11 empty action text -> ERROR ORA-20007: Incident, officer and action text are all required | status variable is NULL                                
+T12 action text too long (OTHERS branch) -> ERROR ORA-20009: proc_log_response_action failed: ORA-12899: value too large for column                   
+"FRANK_ADMIN"."RESPONSE_LOG"."ACTION_TAKEN" (actual: 1001, maximum: 1000) | status variable is NULL                                                   
+--- proof: only T1 and T2 saved something                                                                                                             
+log rows of incident 4025 : 3 (expected 3: the assignment, T1 and T2)                                                                                 
+status of incident 4025   : IN_PROGRESS (expected IN_PROGRESS)                                                                                        
+--- edge case: a closed incident accepts no more actions                                                                                              
+T13 incident is CLOSED -> ERROR ORA-20006: Incident 4025 is already CLOSED | status variable is NULL                                                  
+
+PL/SQL procedure successfully completed.
+
+The log lines of incident 4025 (before the rollback):
+
+    LOG_ID OFFICER_ID                                                                                                                                 
+---------- ----------                                                                                                                                 
+ACTION_TAKEN                                                                                                                                          
+------------------------------------------------------------------------------------------------------------------------------------------------------
+STATUS_AFTER                                                                                                                                          
+--------------------                                                                                                                                  
+         9         15                                                                                                                                 
+Assigned to Officer A                                                                                                                                 
+ASSIGNED                                                                                                                                              
+                                                                                                                                                      
+        10         13                                                                                                                                 
+Started the analysis                                                                                                                                  
+IN_PROGRESS                                                                                                                                           
+                                                                                                                                                      
+        11         13                                                                                                                                 
+Added a note                                                                                                                                          
+IN_PROGRESS                                                                                                                                           
+                                                                                                                                                      
+
+=== Undo all test data (everything must be back to the start)
+
+Rollback complete.
+
+
+ASSIGNMENTS_LEFT  LOGS_LEFT OPEN_INCIDENTS O                                                                                                          
+---------------- ---------- -------------- -                                                                                                          
+               0          0           3414 Y                                                                                                          
+

@@ -1,0 +1,73 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-03 10:04:01                                                                     
+
+
+Package body created.
+
+No errors.
+=== Both parts of the package are valid
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+PKG_CYBERWATCH                                                                                                                                        
+PACKAGE                 VALID                                                                                                                         
+                                                                                                                                                      
+PKG_CYBERWATCH                                                                                                                                        
+PACKAGE BODY            VALID                                                                                                                         
+                                                                                                                                                      
+
+=== Test 1 speed: row by row (proc_calculate_priority in a loop) against bulk (the package), times in hundredths of a second
+row by row : 3414 rows in 276 hundredths of a second                                                                                                  
+bulk       : 3414 rows in 146 hundredths of a second (OUT rows done = 3414)                                                                           
+
+PL/SQL procedure successfully completed.
+
+=== Test 2 normal: recalculate all incidents, then count each level (expected 1854, 1230, 329, 1 and a total of 3414)
+rows done : 3414                                                                                                                                      
+Low       : 1854                                                                                                                                      
+Medium    : 1230                                                                                                                                      
+High      : 329                                                                                                                                       
+Critical  : 1                                                                                                                                         
+
+PL/SQL procedure successfully completed.
+
+
+ROWS_IN_PRIORITY  MIN_SCORE  MAX_SCORE                                                                                                                
+---------------- ---------- ----------                                                                                                                
+            3414          0      81.03                                                                                                                
+
+=== Test 3 edge: run it a second time (expected: still 3414 rows, updated and not duplicated)
+rows done : 3414                                                                                                                                      
+
+PL/SQL procedure successfully completed.
+
+
+ROWS_IN_PRIORITY                                                                                                                                      
+----------------                                                                                                                                      
+            3414                                                                                                                                      
+
+=== Test 4 invalid: an unknown level and a NULL level
+level Urgent -> ERROR ORA-20012: Unknown priority level: Urgent                                                                                       
+level NULL -> ERROR ORA-20007: Priority level is missing                                                                                              
+
+PL/SQL procedure successfully completed.
+
+=== Test 5 private subprogram: clamp_score must NOT be callable from outside (an error is expected here)
+Private helper is hidden: ORA-06550: line 1, column 28:
+PLS-00302: component 'CLAMP_SCORE' must be declared                                           
+
+PL/SQL procedure successfully completed.
+
+=== Undo all test data (the table must be empty again)
+
+Rollback complete.
+
+
+ ROWS_LEFT                                                                                                                                            
+----------                                                                                                                                            
+         0                                                                                                                                            
+

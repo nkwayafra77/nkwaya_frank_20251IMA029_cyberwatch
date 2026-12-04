@@ -1,0 +1,28 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-03 10:56:11                                                                     
+
+=== Top 10 countries by number of victims (ties share the same rank)
+
+   RANK_NO COUNTRY_NAME                      VICTIMS  SHARE_PCT                                                                                       
+---------- ------------------------------ ---------- ----------                                                                                       
+         1 United States                        1651       13.6                                                                                       
+         2 Russia                                452        3.7                                                                                       
+         3 Germany                               401        3.3                                                                                       
+         4 United Kingdom                        368          3                                                                                       
+         5 Israel                                349        2.9                                                                                       
+         6 India                                 320        2.6                                                                                       
+         7 Ukraine                               305        2.5                                                                                       
+         8 France                                300        2.5                                                                                       
+         9 Korea, Republic of                    262        2.2                                                                                       
+        10 Turkey                                252        2.1                                                                                       
+
+10 rows selected.
+
+=== Check: the shares of all countries add up to 100 (before rounding)
+
+TOTAL_SHARE                                                                                                                                           
+-----------                                                                                                                                           
+        100                                                                                                                                           
+

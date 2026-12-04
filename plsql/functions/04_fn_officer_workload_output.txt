@@ -1,0 +1,60 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 19:56:24                                                                     
+
+
+Function created.
+
+No errors.
+=== Test 1 normal: workload of each officer today (all 0, no assignments yet)
+
+OFFICER_ID ROLE                           ACTIVE_INCIDENTS                                                                                            
+---------- ------------------------------ ----------------                                                                                            
+        13 Analyst                                       0                                                                                            
+        14 Analyst                                       0                                                                                            
+        15 Team Leader                                   0                                                                                            
+        16 Response Officer                              0                                                                                            
+        17 Response Officer                              0                                                                                            
+        18 Response Officer                              0                                                                                            
+
+6 rows selected.
+
+=== Test 2 invalid: an officer that does not exist, and a NULL officer
+officer 99999 -> ERROR ORA-20002: Officer not found: 99999                                                                                            
+officer NULL -> ERROR ORA-20007: Officer id is missing                                                                                                
+
+PL/SQL procedure successfully completed.
+
+=== Test 3 proof that it counts: one temporary assignment for officer 13, then ROLLBACK
+
+1 row created.
+
+
+1 row updated.
+
+Inside the transaction (expected 1):
+
+OFFICER_13_WORKLOAD                                                                                                                                   
+-------------------                                                                                                                                   
+                  1                                                                                                                                   
+
+
+Rollback complete.
+
+After ROLLBACK (expected 0, and incident 4025 back to OPEN):
+
+OFFICER_13_WORKLOAD                                                                                                                                   
+-------------------                                                                                                                                   
+                  0                                                                                                                                   
+
+
+INCIDENT_ID STATUS                                                                                                                                    
+----------- --------------------                                                                                                                      
+       4025 OPEN                                                                                                                                      
+
+
+ASSIGNMENTS_LEFT                                                                                                                                      
+----------------                                                                                                                                      
+               0                                                                                                                                      
+

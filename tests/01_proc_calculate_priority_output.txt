@@ -1,0 +1,60 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 19:59:17                                                                     
+
+
+Procedure created.
+
+No errors.
+=== Test 1 normal: incident 179 (expected score 5.45, level Low)
+incident 179 -> score 5.45 level Low                                                                                                                  
+
+PL/SQL procedure successfully completed.
+
+
+INCIDENT_ID RISK_SCORE PRIORITY_L                                                                                                                     
+----------- ---------- ----------                                                                                                                     
+        179       5.45 Low                                                                                                                            
+
+=== Test 2 normal: run the same incident again (expected: still 1 row, updated not duplicated)
+incident 179 -> score 5.45 level Low                                                                                                                  
+
+PL/SQL procedure successfully completed.
+
+
+ROWS_IN_PRIORITY                                                                                                                                      
+----------------                                                                                                                                      
+               1                                                                                                                                      
+
+=== Test 3 edge: the incident with the highest score, and the one with the lowest score
+highest: incident 3137 -> score 81.03 level Critical                                                                                                  
+lowest : incident 1820 -> score 0 level Low                                                                                                           
+
+PL/SQL procedure successfully completed.
+
+=== Test 4 invalid: an incident that does not exist, and a NULL incident (nothing must be saved)
+
+ROWS_BEFORE                                                                                                                                           
+-----------                                                                                                                                           
+          3                                                                                                                                           
+
+incident 99999 -> ERROR ORA-20001: Incident not found: 99999 | OUT score is NULL                                                                      
+incident NULL -> ERROR ORA-20007: Incident id is missing | OUT score is NULL                                                                          
+
+PL/SQL procedure successfully completed.
+
+
+ROWS_AFTER                                                                                                                                            
+----------                                                                                                                                            
+         3                                                                                                                                            
+
+=== Undo all test data (the table must be empty again)
+
+Rollback complete.
+
+
+ ROWS_LEFT                                                                                                                                            
+----------                                                                                                                                            
+         0                                                                                                                                            
+

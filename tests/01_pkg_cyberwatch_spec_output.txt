@@ -1,0 +1,19 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 20:29:07                                                                     
+
+
+Package created.
+
+No errors.
+=== The spec exists and is valid (the body comes in the next script)
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+PKG_CYBERWATCH                                                                                                                                        
+PACKAGE                 VALID                                                                                                                         
+                                                                                                                                                      
+

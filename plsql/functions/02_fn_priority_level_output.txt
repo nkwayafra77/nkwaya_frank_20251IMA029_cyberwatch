@@ -1,0 +1,43 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 19:00:17                                                                     
+
+
+Function created.
+
+No errors.
+=== Tests: normal values, boundary values and invalid values
+score 0 -> Low                                                                                                                                        
+score 24.99 -> Low                                                                                                                                    
+score 25 -> Medium                                                                                                                                    
+score 49.99 -> Medium                                                                                                                                 
+score 50 -> High                                                                                                                                      
+score 74.99 -> High                                                                                                                                   
+score 75 -> Critical                                                                                                                                  
+score 100 -> Critical                                                                                                                                 
+score -1 -> ERROR ORA-20008: Score out of range 0 to 100: -1                                                                                          
+score 101 -> ERROR ORA-20008: Score out of range 0 to 100: 101                                                                                        
+score NULL -> ERROR ORA-20007: Score is missing                                                                                                       
+
+PL/SQL procedure successfully completed.
+
+=== How many incidents fall in each level (score from fn_risk_score)
+
+PRIORITY_LEVEL                                                                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ INCIDENTS                                                                                                                                            
+----------                                                                                                                                            
+Low                                                                                                                                                   
+      1854                                                                                                                                            
+                                                                                                                                                      
+Medium                                                                                                                                                
+      1230                                                                                                                                            
+                                                                                                                                                      
+High                                                                                                                                                  
+       329                                                                                                                                            
+                                                                                                                                                      
+Critical                                                                                                                                              
+         1                                                                                                                                            
+                                                                                                                                                      
+

@@ -1,0 +1,33 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-03 11:33:38                                                                     
+
+=== Before the test: incident 2 (expected status OPEN, end_date empty)
+
+INCIDENT_ID START_DATE END_DATE   STATUS                                                                                                              
+----------- ---------- ---------- --------------------                                                                                                
+          2 2000-01-01            OPEN                                                                                                                
+
+=== Test: assign (OPEN to ASSIGNED), log (to IN_PROGRESS), close (to CLOSED)
+Step 1 assign OK, assignment id = 13                                                                                                                  
+Step 2 log OK, status = IN_PROGRESS                                                                                                                   
+Step 3 close OK, end_date returned = 2026-12-03                                                                                                       
+start_date = 2000-01-01 | status = CLOSED                                                                                                             
+RESULT: PASS (end_date filled with today, not before start_date, status CLOSED)                                                                       
+ROLLBACK done                                                                                                                                         
+
+PL/SQL procedure successfully completed.
+
+=== After ROLLBACK: incident 2 must be back to OPEN with an empty end_date
+
+INCIDENT_ID START_DATE END_DATE   STATUS                                                                                                              
+----------- ---------- ---------- --------------------                                                                                                
+          2 2000-01-01            OPEN                                                                                                                
+
+=== After ROLLBACK: no assignment and no log for incident 2 (expected 0 and 0)
+
+ASSIGNMENTS       LOGS                                                                                                                                
+----------- ----------                                                                                                                                
+          0          0                                                                                                                                
+

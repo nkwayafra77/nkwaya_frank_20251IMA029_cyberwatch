@@ -1,0 +1,37 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 20:23:12                                                                     
+
+
+Procedure created.
+
+No errors.
+=== Tests (setup: three incidents are assigned to officer 13 by Team Leader 15)
+--- normal cases                                                                                                                                      
+T1 close incident 4025 with a note -> OK, OUT end date = 2024-11-05                                                                                   
+T2 close incident 4 with a NULL note (default text) -> OK, OUT end date = 2000-05-20                                                                  
+T2 end date before = 2000-05-20, after = 2000-05-20 (a filled end date must not change)                                                               
+T2 log text = Incident closed (expected: Incident closed)                                                                                             
+--- invalid cases (nothing must be saved)                                                                                                             
+T3 close the same incident again -> ERROR ORA-20006: Incident 4025 is already CLOSED                                                                  
+T4 incident 2 is only ASSIGNED -> ERROR ORA-20005: Status change not allowed: ASSIGNED to CLOSED                                                      
+T5 officer 16 is not assigned -> ERROR ORA-20011: Officer 16 is not assigned to incident 2                                                            
+T6a NULL incident -> ERROR ORA-20007: Incident and officer are both required                                                                          
+T6b incident does not exist -> ERROR ORA-20001: Incident not found: 99999                                                                             
+T6c officer does not exist -> ERROR ORA-20002: Officer not found: 99999                                                                               
+--- proof                                                                                                                                             
+log rows of incident 4025 : 3 (expected 3: assigned, started, closed)                                                                                 
+incident 2 status : ASSIGNED, log rows : 1 (expected ASSIGNED and 1)                                                                                  
+
+PL/SQL procedure successfully completed.
+
+=== Undo all test data (everything must be back to the start)
+
+Rollback complete.
+
+
+ASSIGNMENTS_LEFT  LOGS_LEFT OPEN_INCIDENTS                                                                                                            
+---------------- ---------- --------------                                                                                                            
+               0          0           3414                                                                                                            
+

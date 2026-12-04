@@ -1,0 +1,37 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 19:06:31                                                                     
+
+
+Function created.
+
+No errors.
+=== Tests: allowed moves, refused moves, edge cases and invalid input
+OPEN -> ASSIGNED                Y                                                                                                                     
+ASSIGNED -> IN_PROGRESS         Y                                                                                                                     
+IN_PROGRESS -> CLOSED           Y                                                                                                                     
+CLOSED -> ARCHIVED              Y                                                                                                                     
+IN_PROGRESS -> IN_PROGRESS      Y                                                                                                                     
+open -> assigned                Y                                                                                                                     
+OPEN -> CLOSED                  N                                                                                                                     
+OPEN -> ARCHIVED                N                                                                                                                     
+CLOSED -> OPEN                  N                                                                                                                     
+ARCHIVED -> OPEN                N                                                                                                                     
+ASSIGNED -> OPEN                N                                                                                                                     
+OPEN -> DELETED                 N                                                                                                                     
+NULL -> OPEN                    ERROR ORA-20007: Status value is missing                                                                              
+OPEN -> NULL                    ERROR ORA-20007: Status value is missing                                                                              
+
+PL/SQL procedure successfully completed.
+
+=== The function also works inside a SQL statement
+
+OPEN_TO_ASSIGNED                                                                                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+OPEN_TO_CLOSED                                                                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Y                                                                                                                                                     
+N                                                                                                                                                     
+                                                                                                                                                      
+

@@ -1,0 +1,36 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-03 11:16:05                                                                     
+
+=== Top 3 most severe incidents per attack type
+
+TYPE_NAME                              RN INCIDENT_ID INCIDENT_NAME                                 WEIGHTED_INTENSITY IMPACT_SCORE                   
+------------------------------ ---------- ----------- --------------------------------------------- ------------------ ------------                   
+Data theft                              1        2937 FBI infiltrated ALPHV/BlackCat ransomware gro                  9           11                   
+Data theft                              2        2898 Ukrainian Defence Intelligence compromised Ru                  9           10                   
+Data theft                              3        3162 US Department of Justice dismantles APT28-con                  9           10                   
+Data theft & Doxing                     1        2346 Ransomware group Play encrypted data of the S                  6           14                   
+Data theft & Doxing                     2        3196 BlackCat/ALPHV compromised US Healthcare Prov                  6           13                   
+Data theft & Doxing                     3        2101 Lockbit ransomware group locked certain compu                  6           12                   
+Disruption                              1          46 Stuxnet                                                       11            0                   
+Disruption                              2        2937 FBI infiltrated ALPHV/BlackCat ransomware gro                  9           11                   
+Disruption                              3        2898 Ukrainian Defence Intelligence compromised Ru                  9           10                   
+Hijacking with Misuse                   1          46 Stuxnet                                                       11            0                   
+Hijacking with Misuse                   2        2937 FBI infiltrated ALPHV/BlackCat ransomware gro                  9           11                   
+Hijacking with Misuse                   3        2898 Ukrainian Defence Intelligence compromised Ru                  9           10                   
+Hijacking without Misuse                1        3137 FBI dismantled botnet leveraged by Chinese st                  6           13                   
+Hijacking without Misuse                2        3703 Ukrainian cyber hacktivists from the BO team                   6           11                   
+Hijacking without Misuse                3        3082 Unknown hackers paralysed network of municipa                  5            9                   
+Ransomware                              1        2346 Ransomware group Play encrypted data of the S                  6           14                   
+Ransomware                              2        3196 BlackCat/ALPHV compromised US Healthcare Prov                  6           13                   
+Ransomware                              3        1417 Colonial Pipeline Hack                                         6           12                   
+
+18 rows selected.
+
+=== Check: every attack type that has incidents appears, and no type shows more than 3 rows
+
+TYPES_WITH_INCIDENTS TYPES_IN_RESULT MAX_ROWS_PER_TYPE                                                                                                
+-------------------- --------------- -----------------                                                                                                
+                   6               6                 3                                                                                                
+

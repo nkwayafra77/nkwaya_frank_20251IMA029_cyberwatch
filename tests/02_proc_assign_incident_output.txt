@@ -1,0 +1,67 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 20:03:11                                                                     
+
+
+Procedure created.
+
+No errors.
+=== Test 1 normal: Team Leader 15 assigns incident 4025 to officer 13
+T1 OK, OUT assignment id = 2                                                                                                                          
+
+PL/SQL procedure successfully completed.
+
+The three changes made by test 1 (assignment row, new status, log row):
+
+ASSIGNMENT_ID INCIDENT_ID OFFICER_ID ASSIGNED_BY                                                                                                      
+------------- ----------- ---------- -----------                                                                                                      
+            2        4025         13          15                                                                                                      
+
+
+INCIDENT_ID STATUS                                                                                                                                    
+----------- --------------------                                                                                                                      
+       4025 ASSIGNED                                                                                                                                  
+
+
+    LOG_ID INCIDENT_ID OFFICER_ID                                                                                                                     
+---------- ----------- ----------                                                                                                                     
+ACTION_TAKEN                                                                                                                                          
+------------------------------------------------------------------------------------------------------------------------------------------------------
+STATUS_AFTER                                                                                                                                          
+--------------------                                                                                                                                  
+         2        4025         15                                                                                                                     
+Assigned to Officer A                                                                                                                                 
+ASSIGNED                                                                                                                                              
+                                                                                                                                                      
+
+=== Tests 2 to 7: refused cases (edge and invalid), then the part-way failure
+T2 incident already assigned -> ERROR ORA-20005: Only an OPEN incident can be assigned, this one is ASSIGNED                                          
+T3 officer is not active -> ERROR ORA-20003: Officer 14 is not active                                                                                 
+T4 assigner is an Analyst -> ERROR ORA-20004: Only an active Team Leader can assign incidents                                                         
+T5a incident does not exist -> ERROR ORA-20001: Incident not found: 99999                                                                             
+T5b officer does not exist -> ERROR ORA-20002: Officer not found: 99999                                                                               
+T5c NULL incident -> ERROR ORA-20007: Incident, officer and assigned_by are all required                                                              
+T6 closed incident -> ERROR ORA-20006: Incident 3 is already CLOSED                                                                                   
+--- T7 part-way failure: 6 incidents to officer 16, the limit is 5                                                                                    
+T7 incident 4 to officer 16 -> OK, assignment 3                                                                                                       
+T7 incident 5 to officer 16 -> OK, assignment 4                                                                                                       
+T7 incident 6 to officer 16 -> OK, assignment 5                                                                                                       
+T7 incident 7 to officer 16 -> OK, assignment 6                                                                                                       
+T7 incident 8 to officer 16 -> OK, assignment 7                                                                                                       
+T7 incident 9 to officer 16 -> ERROR ORA-20010: Officer 16 already has 5 active incidents                                                             
+T7 assignments of officer 16 : 5 (expected 5)                                                                                                         
+T7 6th incident 9 status : OPEN (expected OPEN, the change was undone)                                                                                
+T7 log rows of the 6th incident : 0 (expected 0)                                                                                                      
+
+PL/SQL procedure successfully completed.
+
+=== Undo all test data (everything must be back to the start)
+
+Rollback complete.
+
+
+ASSIGNMENTS_LEFT  LOGS_LEFT OPEN_INCIDENTS O                                                                                                          
+---------------- ---------- -------------- -                                                                                                          
+               0          0           3414 Y                                                                                                          
+

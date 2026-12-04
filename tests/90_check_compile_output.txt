@@ -1,0 +1,36 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-03 11:23:52                                                                     
+
+=== All my functions, procedures, package and package body
+
+OBJECT_TYPE     OBJECT_NAME                    STATUS                                                                                                 
+--------------- ------------------------------ -------                                                                                                
+FUNCTION        FN_CODE                        VALID                                                                                                  
+FUNCTION        FN_NA                          VALID                                                                                                  
+FUNCTION        FN_OFFICER_WORKLOAD            VALID                                                                                                  
+FUNCTION        FN_PRIORITY_LEVEL              VALID                                                                                                  
+FUNCTION        FN_RISK_SCORE                  VALID                                                                                                  
+FUNCTION        FN_SPLIT_TOKEN                 VALID                                                                                                  
+FUNCTION        FN_TOKEN_COUNT                 VALID                                                                                                  
+FUNCTION        FN_VALID_STATUS_CHANGE         VALID                                                                                                  
+PACKAGE         PKG_CYBERWATCH                 VALID                                                                                                  
+PACKAGE BODY    PKG_CYBERWATCH                 VALID                                                                                                  
+PROCEDURE       PROC_ASSIGN_INCIDENT           VALID                                                                                                  
+PROCEDURE       PROC_CALCULATE_PRIORITY        VALID                                                                                                  
+PROCEDURE       PROC_CLOSE_INCIDENT            VALID                                                                                                  
+PROCEDURE       PROC_LOG_RESPONSE_ACTION       VALID                                                                                                  
+
+14 rows selected.
+
+=== Summary: number of objects per status
+
+STATUS     OBJECTS                                                                                                                                    
+------- ----------                                                                                                                                    
+VALID           14                                                                                                                                    
+
+=== Compile errors (USER_ERRORS): no rows selected is the expected answer
+
+no rows selected
+

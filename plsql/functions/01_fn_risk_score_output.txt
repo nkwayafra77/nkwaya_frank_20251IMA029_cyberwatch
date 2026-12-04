@@ -1,0 +1,25 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+USER: FRANK_ADMIN | PDB: I_20251IMA029_FRANK_CYBER_DB | TIME: 2026-12-02 18:51:54                                                                     
+
+
+Function created.
+
+No errors.
+=== Quick check: 5 incidents and their score
+
+INCIDENT_ID IMPACT_SCORE WEIGHTED_INTENSITY H AFFECTED_ENTITIES_RA      SCORE                                                                         
+----------- ------------ ------------------ - -------------------- ----------                                                                         
+        179            0                  2 N                            5.45                                                                         
+        247            0                  1 Y                           17.73                                                                         
+        245            0                  1 N                            2.73                                                                         
+        251            0                  1 Y                           17.73                                                                         
+        180            0                  1 N                            2.73                                                                         
+
+=== Quick check: lowest and highest score over all incidents (must stay between 0 and 100)
+
+ MIN_SCORE  MAX_SCORE                                                                                                                                 
+---------- ----------                                                                                                                                 
+         0      81.03                                                                                                                                 
+
