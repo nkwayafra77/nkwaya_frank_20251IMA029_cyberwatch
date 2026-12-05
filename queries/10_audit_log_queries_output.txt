@@ -1,0 +1,56 @@
+
+EVIDENCE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 13:23:10
+
+1 row selected.
+
+Q1. Attempts by result (ALLOWED or DENIED)
+
+RESULT       ATTEMPTS
+---------- ----------
+ALLOWED           204
+DENIED              9
+
+2 rows selected.
+
+Q2. Attempts by table, operation and result
+
+TABLE_NAME             ACTION     RESULT       ATTEMPTS
+---------------------- ---------- ---------- ----------
+INCIDENT               DELETE     DENIED              1
+INCIDENT               UPDATE     ALLOWED           203
+INCIDENT               UPDATE     DENIED              2
+INCIDENT_ASSIGNMENT    DELETE     DENIED              1
+INCIDENT_ASSIGNMENT    INSERT     ALLOWED             1
+INCIDENT_ASSIGNMENT    INSERT     DENIED              2
+INCIDENT_ASSIGNMENT    UPDATE     DENIED              1
+INCIDENT_PRIORITY      INSERT     DENIED              1
+RESPONSE_LOG           INSERT     DENIED              1
+
+9 rows selected.
+
+Q3. DENIED attempts per user per day
+
+CHANGED_BY     DAY       DENIED_ATTEMPTS
+-------------- --------- ---------------
+FRANK_ADMIN    05-DEC-26               9
+
+1 row selected.
+
+Q4. The 10 most recent DENIED attempts
+
+  AUDIT_ID TABLE_NAME             ACTION     CHANGED_BY     CHANGED_AT                    NEW_VALUE
+---------- ---------------------- ---------- -------------- ----------------------------- ---------------------------------------------
+        12 INCIDENT               UPDATE     FRANK_ADMIN    05-DEC-2026 12:09:20          Blocked because the day is a HOLIDAY
+        11 INCIDENT_ASSIGNMENT    INSERT     FRANK_ADMIN    05-DEC-2026 12:09:20          Blocked because the day is a HOLIDAY
+         8 RESPONSE_LOG           INSERT     FRANK_ADMIN    05-DEC-2026 12:09:20          Blocked because the day is a WEEKDAY
+         7 INCIDENT_PRIORITY      INSERT     FRANK_ADMIN    05-DEC-2026 12:09:20          Blocked because the day is a WEEKDAY
+         6 INCIDENT               DELETE     FRANK_ADMIN    05-DEC-2026 12:09:19          Blocked because the day is a WEEKDAY
+         5 INCIDENT               UPDATE     FRANK_ADMIN    05-DEC-2026 12:09:19          Blocked because the day is a WEEKDAY
+         4 INCIDENT_ASSIGNMENT    DELETE     FRANK_ADMIN    05-DEC-2026 12:09:19          Blocked because the day is a WEEKDAY
+         3 INCIDENT_ASSIGNMENT    UPDATE     FRANK_ADMIN    05-DEC-2026 12:09:19          Blocked because the day is a WEEKDAY
+         2 INCIDENT_ASSIGNMENT    INSERT     FRANK_ADMIN    05-DEC-2026 12:09:19          Blocked because the day is a WEEKDAY
+
+9 rows selected.
+
