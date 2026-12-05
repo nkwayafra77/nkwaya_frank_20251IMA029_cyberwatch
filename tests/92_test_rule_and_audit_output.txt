@@ -1,0 +1,68 @@
+
+EVIDENCE                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 12:09:19                                                                                     
+
+--- A. Weekday (test date Monday 07-DEC-2026)                                                                                                                             
+PASS A1 INSERT assignment: denied -> DENIED: INSERT on INCIDENT_ASSIGNMENT is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that
+is not a holiday                                                                                                                                                          
+PASS A2 UPDATE assignment: denied -> DENIED: UPDATE on INCIDENT_ASSIGNMENT is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that
+is not a holiday                                                                                                                                                          
+PASS A3 DELETE assignment: denied -> DENIED: DELETE on INCIDENT_ASSIGNMENT is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that
+is not a holiday                                                                                                                                                          
+PASS A4 UPDATE incident: denied -> DENIED: UPDATE on INCIDENT is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that is not a    
+holiday.                                                                                                                                                                  
+PASS A5 DELETE incident: denied -> DENIED: DELETE on INCIDENT is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that is not a    
+holiday.                                                                                                                                                                  
+PASS A6 INSERT priority: denied -> DENIED: INSERT on INCIDENT_PRIORITY is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that is 
+not a holiday.                                                                                                                                                            
+PASS A7 INSERT response_log: denied -> DENIED: INSERT on RESPONSE_LOG is not allowed on weekdays or public holidays (today is a WEEKDAY). Try again on a weekend that is  
+not a holiday.                                                                                                                                                            
+--- B. Weekend (test date Saturday 05-DEC-2026)                                                                                                                           
+PASS B1 INSERT assignment: allowed as expected                                                                                                                            
+PASS B2 UPDATE incident: allowed as expected                                                                                                                              
+--- C. Holiday (test date Saturday 26-DEC-2026)                                                                                                                           
+PASS C1 INSERT assignment: denied -> DENIED: INSERT on INCIDENT_ASSIGNMENT is not allowed on weekdays or public holidays (today is a HOLIDAY). Try again on a weekend that
+is not a holiday                                                                                                                                                          
+PASS C2 UPDATE incident: denied -> DENIED: UPDATE on INCIDENT is not allowed on weekdays or public holidays (today is a HOLIDAY). Try again on a weekend that is not a    
+holiday.                                                                                                                                                                  
+
+PL/SQL procedure successfully completed.
+
+
+ASSIGNMENTS RESPONSE_LOGS PRIORITIES                                                                                                                                      
+----------- ------------- ----------                                                                                                                                      
+          0             0          0                                                                                                                                      
+
+
+RESULT     ACTION     TABLE_NAME             ATTEMPTS                                                                                                                     
+---------- ---------- -------------------- ----------                                                                                                                     
+ALLOWED    UPDATE     INCIDENT                      1                                                                                                                     
+ALLOWED    INSERT     INCIDENT_ASSIGNMENT           1                                                                                                                     
+DENIED     DELETE     INCIDENT                      1                                                                                                                     
+DENIED     UPDATE     INCIDENT                      2                                                                                                                     
+DENIED     DELETE     INCIDENT_ASSIGNMENT           1                                                                                                                     
+DENIED     INSERT     INCIDENT_ASSIGNMENT           2                                                                                                                     
+DENIED     UPDATE     INCIDENT_ASSIGNMENT           1                                                                                                                     
+DENIED     INSERT     INCIDENT_PRIORITY             1                                                                                                                     
+DENIED     INSERT     RESPONSE_LOG                  1                                                                                                                     
+
+9 rows selected.
+
+
+  AUDIT_ID TABLE_NAME           RECORD_ID    ACTION     RESULT     CHANGED_BY     NEW_VALUE                                                                               
+---------- -------------------- ------------ ---------- ---------- -------------- ----------------------------------------                                                
+         2 INCIDENT_ASSIGNMENT  STATEMENT    INSERT     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         3 INCIDENT_ASSIGNMENT  STATEMENT    UPDATE     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         4 INCIDENT_ASSIGNMENT  STATEMENT    DELETE     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         5 INCIDENT             STATEMENT    UPDATE     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         6 INCIDENT             STATEMENT    DELETE     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         7 INCIDENT_PRIORITY    STATEMENT    INSERT     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         8 RESPONSE_LOG         STATEMENT    INSERT     DENIED     FRANK_ADMIN    Blocked because the day is a WEEKDAY                                                    
+         9 INCIDENT_ASSIGNMENT  STATEMENT    INSERT     ALLOWED    FRANK_ADMIN                                                                                            
+        10 INCIDENT             4025         UPDATE     ALLOWED    FRANK_ADMIN    Row changed                                                                             
+        11 INCIDENT_ASSIGNMENT  STATEMENT    INSERT     DENIED     FRANK_ADMIN    Blocked because the day is a HOLIDAY                                                    
+        12 INCIDENT             STATEMENT    UPDATE     DENIED     FRANK_ADMIN    Blocked because the day is a HOLIDAY                                                    
+
+11 rows selected.
+

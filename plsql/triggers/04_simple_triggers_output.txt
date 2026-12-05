@@ -1,0 +1,61 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 11:55:48                                                                 
+
+
+Procedure created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+No errors.
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+PROC_ENFORCE_RULE                                                                                                                                     
+PROCEDURE               VALID                                                                                                                         
+                                                                                                                                                      
+TRG_ASSIGNMENT_RULE                                                                                                                                   
+TRIGGER                 VALID                                                                                                                         
+                                                                                                                                                      
+TRG_PRIORITY_RULE                                                                                                                                     
+TRIGGER                 VALID                                                                                                                         
+                                                                                                                                                      
+TRG_RESPONSE_LOG_RULE                                                                                                                                 
+TRIGGER                 VALID                                                                                                                         
+                                                                                                                                                      
+
+
+TRIGGER_NAME                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------                      
+TABLE_NAME                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                      
+TRIGGERING_EVENT                                                                                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+STATUS                                                                                                                                                
+--------                                                                                                                                              
+TRG_ASSIGNMENT_RULE                                                                                                                                   
+INCIDENT_ASSIGNMENT                                                                                                                                   
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+TRG_PRIORITY_RULE                                                                                                                                     
+INCIDENT_PRIORITY                                                                                                                                     
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+TRG_RESPONSE_LOG_RULE                                                                                                                                 
+RESPONSE_LOG                                                                                                                                          
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+

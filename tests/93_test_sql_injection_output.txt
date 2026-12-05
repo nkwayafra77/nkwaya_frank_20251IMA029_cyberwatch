@@ -1,0 +1,32 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 12:13:25                                                                 
+
+
+Procedure created.
+
+
+Procedure created.
+
+No errors.
+Attack text: x' OR '1'='1                                                                                                                             
+1. UNSAFE, normal name : 1 row(s) (1 or more is normal)                                                                                               
+2. UNSAFE, attack text : 3414 row(s) -> INJECTION WORKED (all incidents)                                                                              
+3. SAFE,   normal name : 1 row(s) (same as line 1)                                                                                                    
+4. SAFE,   attack text : 0 row(s) -> INJECTION FAILED                                                                                                 
+
+PL/SQL procedure successfully completed.
+
+
+Procedure dropped.
+
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+PROC_SEARCH_INCIDENT                                                                                                                                  
+PROCEDURE               VALID                                                                                                                         
+                                                                                                                                                      
+

@@ -1,0 +1,47 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 11:51:06                                                                 
+
+
+Procedure created.
+
+No errors.
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+  AUDIT_ID TABLE_NAME                                                                                                                                 
+---------- --------------------------------------------------                                                                                         
+RECORD_ID                                                                                            ACTION     RESULT                                
+---------------------------------------------------------------------------------------------------- ---------- ----------                            
+CHANGED_BY                                                                                                                                            
+--------------------------------------------------                                                                                                    
+         1 TEST_TABLE                                                                                                                                 
+TEST1                                                                                                INSERT     DENIED                                
+FRANK_ADMIN                                                                                                                                           
+                                                                                                                                                      
+
+
+1 row deleted.
+
+
+Commit complete.
+
+
+ROWS_LEFT_AFTER_CLEANUP                                                                                                                               
+-----------------------                                                                                                                               
+                      0                                                                                                                               
+
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+PROC_WRITE_AUDIT                                                                                                                                      
+PROCEDURE               VALID                                                                                                                         
+                                                                                                                                                      
+

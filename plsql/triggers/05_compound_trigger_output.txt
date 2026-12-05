@@ -1,0 +1,48 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 12:04:22                                                                 
+
+
+Trigger created.
+
+No errors.
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+TRG_INCIDENT_COMPOUND                                                                                                                                 
+TRIGGER                 VALID                                                                                                                         
+                                                                                                                                                      
+
+
+TRIGGER_NAME                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------                      
+TABLE_NAME                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                      
+TRIGGERING_EVENT                                                                                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+STATUS                                                                                                                                                
+--------                                                                                                                                              
+TRG_ASSIGNMENT_RULE                                                                                                                                   
+INCIDENT_ASSIGNMENT                                                                                                                                   
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+TRG_INCIDENT_COMPOUND                                                                                                                                 
+INCIDENT                                                                                                                                              
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+TRG_PRIORITY_RULE                                                                                                                                     
+INCIDENT_PRIORITY                                                                                                                                     
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+TRG_RESPONSE_LOG_RULE                                                                                                                                 
+RESPONSE_LOG                                                                                                                                          
+INSERT OR UPDATE OR DELETE                                                                                                                            
+ENABLED                                                                                                                                               
+                                                                                                                                                      
+

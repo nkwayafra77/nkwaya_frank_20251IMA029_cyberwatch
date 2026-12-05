@@ -1,0 +1,89 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=04-DEC-2026 22:14:06                                                                 
+
+
+Package created.
+
+
+Package body created.
+
+No errors.
+
+TEST_DATE                                                                                                                                             
+---------                                                                                                                                             
+RESULT                                                                                                                                                
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EXPECTED                                                                                                                                              
+----------------------------------                                                                                                                    
+04-DEC-26                                                                                                                                             
+WEEKDAY                                                                                                                                               
+Friday, expected WEEKDAY                                                                                                                              
+                                                                                                                                                      
+05-DEC-26                                                                                                                                             
+OK                                                                                                                                                    
+Saturday, expected OK                                                                                                                                 
+                                                                                                                                                      
+06-DEC-26                                                                                                                                             
+OK                                                                                                                                                    
+Sunday, expected OK                                                                                                                                   
+                                                                                                                                                      
+07-DEC-26                                                                                                                                             
+WEEKDAY                                                                                                                                               
+Monday, expected WEEKDAY                                                                                                                              
+                                                                                                                                                      
+26-DEC-26                                                                                                                                             
+HOLIDAY                                                                                                                                               
+Saturday holiday, expected HOLIDAY                                                                                                                    
+                                                                                                                                                      
+25-DEC-26                                                                                                                                             
+HOLIDAY                                                                                                                                               
+Friday holiday, expected HOLIDAY                                                                                                                      
+                                                                                                                                                      
+
+6 rows selected.
+
+
+FROM_DATE   HOLIDAYS_NEXT_MONTH EXPECTED                                                                                                              
+----------- ------------------- ---------------------                                                                                                 
+Dec 10 2026                   2 expected 2 (Jan 2027)                                                                                                 
+Nov 20 2026                   2 expected 2 (Dec 2026)                                                                                                 
+Jan 15 2027                   1 expected 1 (Feb 2027)                                                                                                 
+
+
+PL/SQL procedure successfully completed.
+
+
+NOTE                                                                                                                                                  
+--------------------------                                                                                                                            
+RESULT                                                                                                                                                
+------------------------------------------------------------------------------------------------------------------------------------------------------
+with test date 05-DEC-2026                                                                                                                            
+OK                                                                                                                                                    
+                                                                                                                                                      
+
+
+PL/SQL procedure successfully completed.
+
+
+NOTE                                                                                                                                                  
+------------------------------                                                                                                                        
+RESULT                                                                                                                                                
+------------------------------------------------------------------------------------------------------------------------------------------------------
+test date cleared (real today)                                                                                                                        
+WEEKDAY                                                                                                                                               
+                                                                                                                                                      
+
+
+OBJECT_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+OBJECT_TYPE             STATUS                                                                                                                        
+----------------------- -------                                                                                                                       
+PKG_RULE_CONTROL                                                                                                                                      
+PACKAGE                 VALID                                                                                                                         
+                                                                                                                                                      
+PKG_RULE_CONTROL                                                                                                                                      
+PACKAGE BODY            VALID                                                                                                                         
+                                                                                                                                                      
+

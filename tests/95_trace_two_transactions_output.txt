@@ -1,0 +1,58 @@
+
+EVIDENCE                                                                                                                                                                                                
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 12:32:45                                                                                                                   
+
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Session altered.
+
+
+1 row updated.
+
+
+Rollback complete.
+
+
+Session altered.
+
+
+TRACE_FILE                                                                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------                                                  
+C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_4352_CYBER_TXN1.trc                                                                                                                                       
+
+
+Session altered.
+
+
+Session altered.
+
+
+500 rows updated.
+
+
+Rollback complete.
+
+
+Session altered.
+
+
+TRACE_FILE                                                                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------                                                  
+C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_4352_CYBER_TXN2.trc                                                                                                                                       
+
+
+PL/SQL procedure successfully completed.
+
+
+RESULT     ACTION       ATTEMPTS                                                                                                                                                                        
+---------- ---------- ----------                                                                                                                                                                        
+ALLOWED    UPDATE            203                                                                                                                                                                        
+DENIED     DELETE              1                                                                                                                                                                        
+DENIED     UPDATE              2                                                                                                                                                                        
+

@@ -1,0 +1,50 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_VIEWER pdb=I_20251IMA029_FRANK_CYBER_DB time=05-DEC-2026 12:24:39                                                                
+
+1. Reading the allowed view (expected: a number)
+
+ROWS_VISIBLE                                                                                                                                          
+------------                                                                                                                                          
+        3414                                                                                                                                          
+
+2. Reading a table directly (expected: ORA-00942)
+SELECT COUNT(*) FROM frank_admin.incident
+                                 *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+3. INSERT into a table (expected: ORA-00942)
+INSERT INTO frank_admin.incident_assignment (assignment_id, incident_id, officer_id, assigned_by, assigned_date) VALUES (1, 4025, 16, 15, SYSDATE)
+                        *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+4. UPDATE the view (expected: ORA-01031)
+UPDATE frank_admin.vw_incident_dashboard SET incident_id = incident_id
+                   *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+5. Change the test date (expected: PLS-00201 or ORA-06550)
+BEGIN frank_admin.pkg_rule_control.set_test_date(DATE '2026-12-05'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'FRANK_ADMIN.PKG_RULE_CONTROL' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+
+
+6. Write to the audit log (expected: ORA-00942)
+INSERT INTO frank_admin.audit_log (audit_id, table_name, record_id, action, changed_by, changed_at, result) VALUES (999, 'X', 'X', 'INSERT', 'X', SYSTIMESTAMP, 'DENIED')
+                        *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+

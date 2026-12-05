@@ -1,0 +1,111 @@
+
+EVIDENCE                                                                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------
+EVIDENCE: user=FRANK_ADMIN pdb=I_20251IMA029_FRANK_CYBER_DB time=04-DEC-2026 22:07:25                                                                 
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+HOLIDAY_ID HOLIDAY_DAY                       HOLIDAY_NAME                                                                                             
+---------- --------------------------------- ----------------------------------------------------------------------------------------------------     
+         1 FRI 25-DEC-2026                   Christmas Day                                                                                            
+         2 SAT 26-DEC-2026                   Boxing Day                                                                                               
+         3 FRI 01-JAN-2027                   New Year's Day                                                                                           
+         4 SAT 02-JAN-2027                   Day after New Year                                                                                       
+         5 MON 01-FEB-2027                   National Heroes Day                                                                                      
+         6 FRI 26-MAR-2027                   Good Friday                                                                                              
+         7 WED 07-APR-2027                   Genocide Memorial Day                                                                                    
+         8 SAT 01-MAY-2027                   Labour Day                                                                                               
+
+8 rows selected.
+
+
+COLUMN_NAME                                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------                      
+DATA_TYPE                                                                                                                        DATA_LENGTH N        
+-------------------------------------------------------------------------------------------------------------------------------- ----------- -        
+AUDIT_ID                                                                                                                                              
+NUMBER                                                                                                                                    22 N        
+                                                                                                                                                      
+TABLE_NAME                                                                                                                                            
+VARCHAR2                                                                                                                                  50 N        
+                                                                                                                                                      
+RECORD_ID                                                                                                                                             
+VARCHAR2                                                                                                                                 100 N        
+                                                                                                                                                      
+ACTION                                                                                                                                                
+VARCHAR2                                                                                                                                  10 N        
+                                                                                                                                                      
+OLD_VALUE                                                                                                                                             
+VARCHAR2                                                                                                                                4000 Y        
+                                                                                                                                                      
+NEW_VALUE                                                                                                                                             
+VARCHAR2                                                                                                                                4000 Y        
+                                                                                                                                                      
+CHANGED_BY                                                                                                                                            
+VARCHAR2                                                                                                                                  50 N        
+                                                                                                                                                      
+CHANGED_AT                                                                                                                                            
+TIMESTAMP(6)                                                                                                                              11 N        
+                                                                                                                                                      
+RESULT                                                                                                                                                
+VARCHAR2                                                                                                                                  10 N        
+                                                                                                                                                      
+
+9 rows selected.
+
+
+CONSTRAINT_NAME                                                                                                                  STATUS               
+-------------------------------------------------------------------------------------------------------------------------------- --------             
+CK_AUDIT_LOG_ACTION                                                                                                              ENABLED              
+CK_AUDIT_RESULT                                                                                                                  ENABLED              
+NN_AUDIT_LOG_ACTION                                                                                                              ENABLED              
+NN_AUDIT_LOG_CHANGED_AT                                                                                                          ENABLED              
+NN_AUDIT_LOG_CHANGED_BY                                                                                                          ENABLED              
+NN_AUDIT_LOG_RECORD_ID                                                                                                           ENABLED              
+NN_AUDIT_LOG_TABLE_NAME                                                                                                          ENABLED              
+PK_AUDIT_LOG                                                                                                                     ENABLED              
+SYS_C008405                                                                                                                      ENABLED              
+CK_HOLIDAYS_DATE                                                                                                                 ENABLED              
+PK_HOLIDAYS                                                                                                                      ENABLED              
+SYS_C008399                                                                                                                      ENABLED              
+SYS_C008400                                                                                                                      ENABLED              
+SYS_C008401                                                                                                                      ENABLED              
+UQ_HOLIDAYS_DATE                                                                                                                 ENABLED              
+
+15 rows selected.
+
