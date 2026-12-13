@@ -136,3 +136,71 @@ A pluggable database was created in Oracle 21c Enterprise Edition and configured
 
 Note: EM Express shows "UNLIMITED" in its Max Size column because the 1G and 500M limits are set on each datafile, not on the tablespace. The query in `05_verify.sql` shows the real limits (1024, 500 and 500 MB).
 
+
+## Phase IV - Loading, Constraints and Validation
+The raw EuRepoC file (3,414 records, 85 columns, about 11.5 MB) was converted, cleaned and loaded into 21 tables. Loading helper functions: fn_code, fn_na, fn_split_token, fn_token_count. Result: INCIDENT 3,414 rows, INCIDENT_RECEIVER 12,417 rows, 115 constraints ENABLED and VALIDATED, 4 views (vw_incident_report, vw_incidents_by_country_year, vw_incident_dashboard READ ONLY, vw_open_incidents WITH CHECK OPTION). Constraint tests, cascade tests and test queries are in database/ and queries/. Evidence: screenshots/phase4_*.png.
+
+## Phase V - PL/SQL Development
+Design answers are in [plsql/README.md](plsql/README.md). Test results (expected versus actual, all PASS) are in [tests/README.md](tests/README.md).
+- Functions: fn_risk_score, fn_priority_level, fn_valid_status_change, fn_officer_workload.
+- Procedures: proc_calculate_priority, proc_assign_incident (OUT parameter), proc_log_response_action (IN OUT parameter), proc_close_incident (OUT parameter).
+- Package pkg_cyberwatch: public recalc_all_priorities (explicit cursor, BULK COLLECT LIMIT 500, FORALL MERGE) and count_by_level; private clamp_score.
+- Window functions (plsql/analytics/): rank countries, incidents compared with the previous year (LAG), running total, top 3 incidents per type.
+- Every subprogram has exception handling; all objects compile (tests/90_check_compile.sql); a rollback test is in tests/91_test_close_null_end_date.sql.
+
+## Phase VI - Triggers, Security and Auditing
+Rule: employees cannot INSERT, UPDATE or DELETE on weekdays (Monday to Friday) or on public holidays of the upcoming month. Report with the 8 answers: [docs/phase6_report.pdf](docs/phase6_report.pdf).
+- HOLIDAYS table (Rwanda holidays) and a RESULT column (ALLOWED or DENIED) in AUDIT_LOG.
+- Package pkg_rule_control: fn_check_day (HOLIDAY, WEEKDAY or OK), fn_upcoming_holidays, and a session-only test date for testing weekends and holidays on a normal weekday.
+- proc_write_audit uses an autonomous transaction, so a denied attempt stays in the audit log after the rollback.
+- 3 simple triggers (INCIDENT_ASSIGNMENT, RESPONSE_LOG, INCIDENT_PRIORITY) and 1 compound trigger on INCIDENT. Code is in plsql/triggers/.
+- Tests (tests/92 to 96): weekday denied, weekend allowed, holiday denied, SQL injection fails, user without privileges blocked, SQL Trace and TKPROF on two transactions (trace/).
+- Audit log queries: queries/10_audit_log_queries.sql.
+- Security: least-privilege users (FRANK_VIEWER reads one view; FRANK_APP reads 4 views and runs 4 procedures), bind variables against SQL injection, and the test date cannot be changed by other users.
+
+## Phase VII - Innovation
+A Streamlit web app (Python 3.14, Streamlit 1.68, python-oracledb 26.2) connected live to the PDB. Tabs: Incidents (chart and bind-variable search), Assign officer (calls proc_assign_incident), Audit log. The app logs in as FRANK_APP and contains no business rules: with today set as a holiday, the Assign button returned the DENIED message and the audit log recorded a DENIED row for FRANK_APP. Details, run instructions and screenshots: [innovation/README.md](innovation/README.md).
+
+## Database Design Files
+ERD: ![ERD](docs/design/erd.png)
+Data dictionary: [docs/design/data_dictionary.md](docs/design/data_dictionary.md). Dataset card: [data/dataset_card.md](data/dataset_card.md).
+
+## Data Pipeline
+![Data pipeline](docs/pipeline/data_pipeline.png)
+Stages: (1) data source, (2) quality check and design, (3) database, (4) cleaning and loading, (5) business logic, (6) rules, security and auditing, (7) innovation, (8) final results.
+
+## How to Run (in order)
+Use your own password. Never commit it; instructions use the placeholder <your_password>.
+1. Create the PDB, the admin user and the tablespaces (Phase III scripts in database/, numbered, run in order).
+2. Create the tables, constraints, indexes and views, then load the data (Phase IV scripts in database/, numbered, run in order).
+3. Connect: CONNECT frank_admin/<your_password>@localhost:1521/i_20251ima029_frank_cyber_db
+4. Phase V: run plsql/functions, then plsql/procedures, then plsql/packages (01 spec, 02 body), then plsql/analytics, in numbered order.
+5. Phase V tests: tests/90_check_compile.sql and tests/91_test_close_null_end_date.sql.
+6. Phase VI: run plsql/triggers/01 to 05 in order, then tests/92 to 96 and queries/10_audit_log_queries.sql. On a weekday the rule denies changes by design; the tests use the session test date.
+7. Innovation: follow innovation/README.md.
+
+## Challenges and How I Solved Them
+- Data quality: casualties is Not available in all 3,414 rows, #N/A appears as a country code in 115 rows, and some multi-value columns are misaligned (see data/dataset_card.md). I counted every issue first, then converted values with the loading helper functions.
+- Connection errors: a missing password gave ORA-12504 and a placeholder gave ORA-01017. I now type the real password each time and never store it.
+- Reserved words and SQL errors: "share" as an alias gave ORA-00936 and mixed aggregates gave ORA-00937. I renamed the alias and joined two subqueries.
+- Rule on a weekday: the rule depends on the date. I added a session-only test date to pkg_rule_control and protected it from other users.
+- Denied attempts disappeared with the rollback: solved with an autonomous transaction in proc_write_audit.
+- TKPROF of the second transaction did not list the audit INSERT. I checked the audit table (203 ALLOWED UPDATE rows) to prove the work was done, and explained the likely cause in the Phase VI report.
+- Tablespace USERS did not exist in my PDB, so the extra users were created in CYBERWATCH_DATA.
+- The app user could not see views without the owner name, so the app uses frank_admin.view_name.
+
+## Future Work
+- Add Eid holidays (their dates move every year) and a procedure that loads next year's holidays.
+- Write audit rows in batches (FORALL) for large updates.
+- Alerts on repeated DENIED attempts by the same user.
+- Add a login per officer in the app, and a dashboard for risk priority by country.
+- Refresh the data from newer EuRepoC releases.
+
+## References (APA)
+European Repository of Cyber Incidents (EuRepoC). (2025). Global dataset of cyber incidents [Data set]. Zenodo. https://doi.org/10.5281/zenodo.14965395
+
+Oracle. (2021). Database PL/SQL language reference, 21c. https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/
+
+Oracle. (n.d.). python-oracledb documentation. https://python-oracledb.readthedocs.io/
+
+Streamlit. (n.d.). Streamlit documentation. https://docs.streamlit.io/
