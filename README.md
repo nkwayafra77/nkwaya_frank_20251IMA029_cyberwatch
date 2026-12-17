@@ -50,7 +50,7 @@ The following tables are proposed for the system:
 - **RESPONSE_LOG:** Records actions and response activities.
 - **AUDIT_LOG:** Records important changes made to the system.
 
-The final database structure will be refined during the database design phase.
+The final database structure will be refined during the database design phase.Update after Phase II: the final design has 21 tables in 3NF (for example INCIDENT, INCIDENT_RECEIVER, COUNTRY, INCIDENT_TYPE, INCIDENT_ASSIGNMENT, RESPONSE_LOG, INCIDENT_PRIORITY, RESPONSE_OFFICER, AUDIT_LOG, HOLIDAYS). Sections 5, 6 and 7 are the original Phase 0 plan. See docs/design/data_dictionary.md for the final tables.
 
 ## 6. Planned PL/SQL Features
 
@@ -159,7 +159,7 @@ Rule: employees cannot INSERT, UPDATE or DELETE on weekdays (Monday to Friday) o
 - Security: least-privilege users (FRANK_VIEWER reads one view; FRANK_APP reads 4 views and runs 4 procedures), bind variables against SQL injection, and the test date cannot be changed by other users.
 
 ## Phase VII - Innovation
-A Streamlit web app (Python 3.14, Streamlit 1.68, python-oracledb 26.2) connected live to the PDB. Tabs: Incidents (chart and bind-variable search), Assign officer (calls proc_assign_incident), Audit log. The app logs in as FRANK_APP and contains no business rules: with today set as a holiday, the Assign button returned the DENIED message and the audit log recorded a DENIED row for FRANK_APP. Details, run instructions and screenshots: [innovation/README.md](innovation/README.md).
+A Streamlit web app (Python 3.14, Streamlit 1.68, python-oracledb 26.2) connected live to the PDB. Tabs: Incidents (chart and bind-variable search), Assign officer (calls proc_assign_incident), Audit log. The app logs in as FRANK_APP and contains no business rules: with today set as a holiday, the Assign button returned the DENIED message and the audit log recorded a DENIED row for FRANK_APP. Details, run instructions and screenshots:Change from the Phase 0 plan: in Phase 0 I planned a Power BI dashboard on vw_incident_dashboard. I changed it to a Streamlit app for three reasons. Power BI needs an Oracle client driver (ODAC) that was not installed, while the Python driver python-oracledb connects directly. The app can call my PL/SQL procedures, so it shows that the database enforces the Phase VI rules even when an application uses it, which a read-only dashboard cannot show. It also uses a limited user (FRANK_APP) that cannot touch the tables.[innovation/README.md](innovation/README.md).
 
 ## Database Design Files
 ERD: ![ERD](docs/design/erd.png)
